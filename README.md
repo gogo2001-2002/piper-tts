@@ -8,8 +8,8 @@ Der Server unter `libs/multivoice` bietet die Stimmen Thorsten Medium und Eva K 
 
 ### Dockhand
 
-1. Den bestehenden Piper-Stack sichern und seine Compose-Datei durch [das Beispiel](libs/multivoice/compose.yaml) ersetzen. Es baut das Image aus dem Zweig `develop`. Docker muss GitHub und Docker Hub erreichen können.
-2. Den bisherigen Piper-Container stoppen, falls er noch die IP `192.168.21.35` oder den Namen `piper-tts` belegt. Den aktualisierten Stack bauen und starten. Das neue Volume bewahrt die Modelle getrennt vom bisherigen Volume.
+1. Den bestehenden Piper-Stack sichern und seine Compose-Datei durch [das Beispiel](libs/multivoice/compose.yaml) ersetzen. Die Vorlage verwendet das Piper-Image direkt und enthält den Servercode im Compose-Befehl. Ein Git-Build ist nicht erforderlich.
+2. Den bisherigen Piper-Container stoppen, falls er noch die IP `192.168.21.35` oder den Namen `piper-tts` belegt. Den aktualisierten Stack bereitstellen und starten. Das neue Volume bewahrt die Modelle getrennt vom bisherigen Volume.
 3. Optional die Modelle vorab laden, damit der erste Anruf nicht auf den Download wartet:
 
 ```bash
