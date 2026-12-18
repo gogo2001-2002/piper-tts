@@ -1,11 +1,76 @@
 {
   "elements": [
-    {"type": "Label", "caption": "Piper HTTP-Server im lokalen Netzwerk"},
-    {"type": "ValidationTextBox", "name": "ServerURL", "caption": "Server-URL, z. B. http://192.168.21.35:5000"},
-    {"type": "NumberSpinner", "name": "Timeout", "caption": "Timeout", "suffix": "s", "minimum": 1, "maximum": 120},
-    {"type": "Label", "caption": "Ausgabe als WAV, Mono, 16 Bit PCM, 8000 Hz. Die Stimme wird auf dem Piper-Server eingestellt."}
+    {
+      "type": "Label",
+      "caption": "Piper HTTP-Server im lokalen Netzwerk"
+    },
+    {
+      "type": "ValidationTextBox",
+      "name": "ServerURL",
+      "caption": "Standardserver (z. B. http://192.168.21.35:5000)"
+    },
+    {
+      "type": "List",
+      "name": "Voices",
+      "caption": "Weitere Stimmen und ihre Piper-Server",
+      "rowCount": 4,
+      "add": true,
+      "delete": true,
+      "columns": [
+        {
+          "caption": "Stimme",
+          "name": "Name",
+          "width": "160px",
+          "add": "",
+          "edit": {
+            "type": "ValidationTextBox"
+          }
+        },
+        {
+          "caption": "Server-URL",
+          "name": "URL",
+          "width": "auto",
+          "add": "",
+          "edit": {
+            "type": "ValidationTextBox"
+          }
+        }
+      ],
+      "values": []
+    },
+    {
+      "type": "Select",
+      "name": "Voice",
+      "caption": "Stimme",
+      "options": [
+        {
+          "caption": "Standardserver",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "type": "Label",
+      "caption": "Nach dem Hinzufügen einer Stimme speichern und die Konfiguration erneut öffnen. Jeder Piper-Server verwendet ein festes Sprachmodell."
+    },
+    {
+      "type": "NumberSpinner",
+      "name": "Timeout",
+      "caption": "Timeout",
+      "suffix": "s",
+      "minimum": 1,
+      "maximum": 120
+    },
+    {
+      "type": "Label",
+      "caption": "Ausgabe als WAV, Mono, 16 Bit PCM, 8000 Hz."
+    }
   ],
   "actions": [
-    {"type": "Button", "caption": "Verbindung testen", "onClick": "echo PIPERTTS_TestConnection($id);"}
+    {
+      "type": "Button",
+      "caption": "Verbindung testen",
+      "onClick": "echo PIPERTTS_TestConnection($id);"
+    }
   ]
 }
