@@ -1,96 +1,11 @@
 {
   "elements": [
-    {
-      "type": "Label",
-      "caption": "Piper HTTP-Server im lokalen Netzwerk"
-    },
-    {
-      "type": "ValidationTextBox",
-      "name": "ServerURL",
-      "caption": "Standardserver (z. B. http://192.168.21.35:5000)"
-    },
-    {
-      "type": "CheckBox",
-      "name": "MultiVoice",
-      "caption": "Mehrstimmen-Server verwenden"
-    },
-    {
-      "type": "Select",
-      "name": "ModelVoice",
-      "caption": "Stimme des Mehrstimmen-Servers",
-      "options": [
-        {
-          "caption": "Thorsten Medium",
-          "value": "thorsten"
-        },
-        {
-          "caption": "Eva K X Low",
-          "value": "eva_k"
-        }
-      ]
-    },
-    {
-      "type": "List",
-      "name": "Voices",
-      "caption": "Weitere Einzelserver (nur ohne Mehrstimmen-Modus)",
-      "rowCount": 4,
-      "add": true,
-      "delete": true,
-      "columns": [
-        {
-          "caption": "Stimme",
-          "name": "Name",
-          "width": "160px",
-          "add": "",
-          "edit": {
-            "type": "ValidationTextBox"
-          }
-        },
-        {
-          "caption": "Server-URL",
-          "name": "URL",
-          "width": "auto",
-          "add": "",
-          "edit": {
-            "type": "ValidationTextBox"
-          }
-        }
-      ],
-      "values": []
-    },
-    {
-      "type": "Select",
-      "name": "Voice",
-      "caption": "Einzelserver-Auswahl",
-      "options": [
-        {
-          "caption": "Standardserver",
-          "value": ""
-        }
-      ]
-    },
-    {
-      "type": "Label",
-      "caption": "Mehrstimmen-Modus benötigt den Piper-Mehrstimmen-Container. Bei Einzelservern nach dem Hinzufügen speichern und Konfiguration erneut öffnen."
-    },
-    {
-      "type": "NumberSpinner",
-      "name": "Timeout",
-      "caption": "Timeout",
-      "suffix": "s",
-      "minimum": 1,
-      "maximum": 120
-    },
-    {
-      "type": "Label",
-      "caption": "Ausgabe als WAV, Mono, 16 Bit PCM, 8000 Hz."
-    }
+    {"type": "Label", "caption": "Piper HTTP-Server im lokalen Netzwerk"},
+    {"type": "ValidationTextBox", "name": "ServerURL", "caption": "Server-URL, z. B. http://192.168.21.35:5000"},
+    {"type": "NumberSpinner", "name": "Timeout", "caption": "Timeout", "suffix": "s", "minimum": 1, "maximum": 120},
+    {"type": "Label", "caption": "Ausgabe als WAV, Mono, 16 Bit PCM, 8000 Hz. Die Stimme wird auf dem Piper-Server eingestellt."}
   ],
   "actions": [
-    {
-      "type": "Button",
-      "caption": "Verbindung testen",
-      "onClick": "echo PIPERTTS_TestConnection($id);"
-    }
+    {"type": "Button", "caption": "Verbindung testen", "onClick": "echo PIPERTTS_TestConnection($id);"}
   ]
 }
