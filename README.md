@@ -28,3 +28,7 @@ Unterstützt wird einfacher Text mit WAV-Ausgabe. MP3, Ogg, SSML und AWS-Stimmen
 ## Entwicklung
 
 Der Entwicklungszweig ist `develop`. Die Tests unter `tests/` benötigen PHP CLI. Ein Live-Test mit der eigenen Symcon- und Piper-Installation ist zusätzlich erforderlich.
+
+## Stimmen auswählen
+
+Der verwendete Piper-HTTP-Server lädt ein Modell beim Start. Für jede weitere Stimme einen separaten Piper-Container mit eigenem Modell und eigenem Volume starten. Im Modul unter „Weitere Stimmen und ihre Piper-Server“ einen eindeutigen Namen und die URL eintragen, beispielsweise `Thorsten` und `http://192.168.21.35:5000`. Speichern und die Konfiguration erneut öffnen. Danach kann die Stimme im Auswahlfeld gewählt werden. „Standardserver“ verwendet die bisherige Server-URL. Die Auswahl gilt für beide Generate-Funktionen und den Verbindungstest.
