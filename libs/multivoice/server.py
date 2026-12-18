@@ -11,7 +11,13 @@ import wave
 
 from flask import Flask, Response, jsonify, request
 from piper import PiperVoice
-from waitress import serve
+try:
+    from waitress import serve
+except ImportError:
+    from werkzeug.serving import run_simple
+
+    def serve(app, host, port, threads, **kwargs):
+        run_simple(host, port, app, threaded=True, use_reloader=False)
 
 app = Flask(__name__)
 log = logging.getLogger("piper-multivoice")
