@@ -10,6 +10,42 @@ class PiperTTS extends IPSModule
         parent::Create();
         $this->RegisterPropertyString('ServerURL', 'http://192.168.21.35:5000');
         $this->RegisterPropertyInteger('Timeout', 30);
+        $this->RegisterPropertyString('Voices', '[]');
+        $this->RegisterPropertyString('Voice', '');
+    }
+
+    public function GetConfigurationForm()
+    {
+        $form = json_decode(file_get_contents(__DIR__ . '/form.json'), true);
+        $voices = json_decode($this->ReadPropertyString('Voices'), true);
+        $seen = [];
+        foreach (is_array($voices) ? $voices : [] as $voice) {
+            $name = trim((string) ($voice['Name'] ?? ''));
+            if ($name !== '' && !isset($seen[$name])) {
+                $form['elements'][3]['options'][] = ['caption' => $name, 'value' => $name];
+                $seen[$name] = true;
+            }
+        }
+        return json_encode($form);
+    }
+
+    private function ResolveServerURL(): string
+    {
+        $selected = $this->ReadPropertyString('Voice');
+        if ($selected === '') {
+            return $this->ReadPropertyString('ServerURL');
+        }
+        $voices = json_decode($this->ReadPropertyString('Voices'), true);
+        $matches = [];
+        foreach (is_array($voices) ? $voices : [] as $voice) {
+            if (trim((string) ($voice['Name'] ?? '')) === $selected) {
+                $matches[] = trim((string) ($voice['URL'] ?? ''));
+            }
+        }
+        if (count($matches) !== 1 || $matches[0] === '') {
+            throw new InvalidArgumentException('Selected voice must have exactly one configured server URL.');
+        }
+        return $matches[0];
     }
 
     /** Return base64-encoded WAV, like TTSAWSPOLLY_GenerateData. */
@@ -25,7 +61,7 @@ class PiperTTS extends IPSModule
         if (is_link($dir) || (!is_dir($dir) && !@mkdir($dir, 0700) && !is_dir($dir))) {
             throw new RuntimeException('Cannot create Piper temporary directory.');
         }
-        $key = hash('sha256', "wav8000-v1\0" . $this->ReadPropertyString('ServerURL') . "\0" . $Text);
+        $key = hash('sha256', "wav8000-v1\0" . $this->ResolveServerURL() . "\0" . $Text);
         $file = $dir . DIRECTORY_SEPARATOR . $key . '.wav';
         if (is_file($file) && !is_link($file)) {
             return $file;
@@ -60,7 +96,7 @@ class PiperTTS extends IPSModule
 
     private function Synthesize(string $text): string
     {
-        $base = rtrim(trim($this->ReadPropertyString('ServerURL')), '/');
+        $base = rtrim(trim($this->ResolveServerURL()), '/');
         $url = parse_url($base);
         if ($url === false || !isset($url['scheme'], $url['host']) ||
             !in_array(strtolower($url['scheme']), ['http', 'https'], true) ||
