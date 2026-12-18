@@ -1,22 +1,25 @@
 # Piper TTS für IP-Symcon
 
-Das Modul nutzt einen einzelnen Piper-HTTP-Server. Die Stimme wird auf dem Server beim Start festgelegt. Die beiliegende [compose.yaml](compose.yaml) verwendet Thorsten Medium.
+Das Modul verbindet IP-Symcon mit einem separat betriebenen Piper-HTTP-Server. Es erzeugt WAV mit 8000 Hz, Mono und 16 Bit PCM.
 
-## Dockhand
+## Installation
 
-Die Compose-Datei verwendet `artibex/piper-http` mit der festen Macvlan-IP `192.168.21.35` im externen Netzwerk `local_lan`. Den bisherigen Piper-Container vor dem Deployment stoppen, damit Name und IP frei sind. Das Volume `piper-thorsten-models` speichert das Modell dauerhaft. Beim ersten Start wird es heruntergeladen.
+1. In Symcon unter Kern-Instanzen → Modules dieses Repository hinzufügen.
+2. Bei Bedarf über das Zahnrad den Zweig `develop` auswählen.
+3. Eine PiperTTS-Instanz anlegen und die URL des Piper-Servers eintragen, beispielsweise `http://192.168.21.35:5000`.
+4. Verbindung testen.
 
-## Symcon
+Die Stimme wird auf dem Piper-Server konfiguriert.
 
-Unter Modules das Repository `https://github.com/gogo2001-2002/piper-tts` auf `develop` aktualisieren. In der PiperTTS-Instanz die Server-URL `http://192.168.21.35:5000` eintragen und die Verbindung testen. Bestehende Instanzen behalten ihre gespeicherte Server-URL.
+## Funktionen
 
 ```php
 $file = PIPERTTS_GenerateFile(12345, 'Hallo aus Symcon');
 $data = PIPERTTS_GenerateData(12345, 'Hallo aus Symcon');
 ```
 
-GenerateFile liefert den lokalen WAV-Dateipfad, GenerateData Base64. Die Ausgabe ist WAV mit 8000 Hz, Mono und 16 Bit PCM. Die Instanz-ID ersetzen.
+GenerateFile liefert den lokalen WAV-Dateipfad, GenerateData Base64. Die Instanz-ID ersetzen.
 
 ## Zweige
 
-`develop` enthält den Entwicklungsstand. `main` bleibt unverändert.
+`develop` enthält den Entwicklungsstand. `main` enthält den stabilen Stand.
