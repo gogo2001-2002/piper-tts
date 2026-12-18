@@ -1,0 +1,11 @@
+{
+  "id": "{CA958566-5E30-4D91-8CD7-4474F77A6B25}",
+  "name": "PiperTTS",
+  "type": 3,
+  "vendor": "Piper",
+  "aliases": ["Text to Speech (Piper)"],
+  "parentRequirements": [],
+  "childRequirements": [],
+  "implemented": [],
+  "prefix": "PIPERTTS"
+}

@@ -1,0 +1,11 @@
+{
+  "elements": [
+    {"type": "Label", "caption": "Piper HTTP-Server im lokalen Netzwerk"},
+    {"type": "ValidationTextBox", "name": "ServerURL", "caption": "Server-URL, z. B. http://nas:5001"},
+    {"type": "NumberSpinner", "name": "Timeout", "caption": "Timeout", "suffix": "s", "minimum": 1, "maximum": 120},
+    {"type": "Label", "caption": "Ausgabe als WAV, Mono, 16 Bit PCM, 8000 Hz. Die Stimme wird auf dem Piper-Server eingestellt."}
+  ],
+  "actions": [
+    {"type": "Button", "caption": "Verbindung testen", "onClick": "echo PIPERTTS_TestConnection($id);"}
+  ]
+}
