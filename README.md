@@ -1,3 +1,3 @@
 # Piper TTS für IP-Symcon
 
-Die Entwicklung befindet sich auf dem Zweig `develop`.
+Dieser Zweig enthält die Installationsbasis. Für die Sprachsynthese in der Symcon-Modulverwaltung den Zweig `develop` auswählen.
