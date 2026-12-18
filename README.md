@@ -6,7 +6,7 @@ Lokale Sprachsynthese über einen Piper-HTTP-Server wie artibex/piper-http. Das 
 
 1. In IP-Symcon unter Kern Instanzen → Modules die Repository-URL `https://github.com/gogo2001-2002/piper-tts` hinzufügen.
 2. Über das Zahnrad den Zweig `develop` auswählen.
-3. Eine Instanz „PiperTTS“ anlegen und die Server-URL, z. B. `http://NAS-IP:5001`, eintragen. Der Server muss vom Symcon-System erreichbar sein.
+3. Eine Instanz „PiperTTS“ anlegen und die Server-URL, z. B. `http://192.168.21.35:5000`, eintragen. Der Server muss vom Symcon-System erreichbar sein.
 4. Verbindung testen.
 
 ## Verwendung
