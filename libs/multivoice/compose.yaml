@@ -1,0 +1,21 @@
+services:
+  piper:
+    build:
+      context: "https://github.com/gogo2001-2002/piper-tts.git#develop:libs/multivoice"
+    container_name: piper-tts
+    restart: unless-stopped
+    environment:
+      PIPER_MODELS_DIR: /app/models
+    volumes:
+      - piper-multivoice-models:/app/models
+    networks:
+      local_lan:
+        ipv4_address: 192.168.21.35
+
+networks:
+  local_lan:
+    external: true
+    name: local_lan
+
+volumes:
+  piper-multivoice-models:
