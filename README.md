@@ -1,34 +1,39 @@
 # Piper TTS für IP-Symcon
 
-Lokale Sprachsynthese über einen Piper-HTTP-Server wie artibex/piper-http. Das Modul stellt die Polly-ähnlichen Funktionen GenerateData und GenerateFile bereit und erzeugt WAV mit 8000 Hz, Mono und 16 Bit PCM.
+Lokale Sprachsynthese mit WAV-Ausgabe (8000 Hz, Mono, 16 Bit PCM).
 
-## Installation
+## Mehrstimmen-Server
 
-1. In IP-Symcon unter Kern Instanzen → Modules die Repository-URL `https://github.com/gogo2001-2002/piper-tts` hinzufügen.
-2. Über das Zahnrad den Zweig `develop` auswählen.
-3. Eine Instanz „PiperTTS“ anlegen und die Server-URL, z. B. `http://192.168.21.35:5000`, eintragen. Der Server muss vom Symcon-System erreichbar sein.
-4. Verbindung testen.
+Der Server unter `libs/multivoice` bietet die Stimmen Thorsten Medium und Eva K X Low auf einem HTTP-Endpunkt an. Modelle werden beim ersten Gebrauch in das persistente Volume geladen. Es ist jeweils ein Modell im Speicher. Beim Wechsel wird das andere Modell geladen.
 
-## Verwendung
+### Dockhand
 
-Die Instanz-ID durch die ID der neuen Piper-Instanz ersetzen.
+1. Den bestehenden Piper-Stack sichern und seine Compose-Datei durch [das Beispiel](libs/multivoice/compose.yaml) ersetzen. Es baut das Image aus dem Zweig `develop`. Docker muss GitHub und Docker Hub erreichen können.
+2. Den bisherigen Piper-Container stoppen, falls er noch die IP `192.168.21.35` oder den Namen `piper-tts` belegt. Den aktualisierten Stack bauen und starten. Das neue Volume bewahrt die Modelle getrennt vom bisherigen Volume.
+3. Optional die Modelle vorab laden, damit der erste Anruf nicht auf den Download wartet:
 
-```php
-$wavBase64 = PIPERTTS_GenerateData(12345, 'Hallo aus Symcon');
-$wavBinary = base64_decode($wavBase64);
-$file = PIPERTTS_GenerateFile(12345, 'Hallo aus Symcon');
+```bash
+curl -X POST 'http://192.168.21.35:5000/prepare?voice=thorsten'
+curl -X POST 'http://192.168.21.35:5000/prepare?voice=eva_k'
 ```
 
-GenerateData entspricht der Rückgabe von TTSAWSPOLLY_GenerateData. GenerateFile gibt einen lokalen absoluten Dateipfad zurück. In bestehenden Skripten die Funktionsnamen und die Instanz-ID austauschen. Dateien liegen im temporären Verzeichnis des Symcon-Systems und können durch das Betriebssystem entfernt werden.
+Der Server ist für ein vertrauenswürdiges lokales Netzwerk vorgesehen und hat keine Authentifizierung.
 
-## Umfang
+### Symcon
 
-Unterstützt wird einfacher Text mit WAV-Ausgabe. MP3, Ogg, SSML und AWS-Stimmen werden nicht unterstützt. Die Stimme wird auf dem Piper-Server konfiguriert. Die HTTP-Anfrage enthält den Text in der URL. Nur in einem vertrauenswürdigen Netz betreiben oder HTTPS über einen geeigneten Reverse Proxy verwenden. Der Piper-Server muss WAV mit 16 Bit PCM liefern. Die Umwandlung erfolgt im Modul ohne FFmpeg.
+Auf `develop` aktualisieren, die Server-URL auf `http://192.168.21.35:5000` setzen und „Mehrstimmen-Server verwenden“ aktivieren. Danach die Stimme im Dropdown auswählen und übernehmen. Bei Bedarf Timeout auf 120 Sekunden setzen. Die Auswahl wird für alle folgenden GenerateFile- und GenerateData-Aufrufe verwendet. Für einen Anruf dieselbe Piper-Instanz in Telefonansage Direkt auswählen.
+
+`GET /voices` zeigt die verfügbaren Stimmen. Ein Test ist auch über `/?text=Hallo&voice=eva_k` möglich. Der bisherige Einzelserver-Modus bleibt verfügbar, wenn Mehrstimmen-Modus deaktiviert ist.
+
+## Funktionen
+
+```php
+$file = PIPERTTS_GenerateFile(12345, 'Hallo aus Symcon');
+$data = PIPERTTS_GenerateData(12345, 'Hallo aus Symcon');
+```
+
+Die Instanz-ID ersetzen. GenerateData liefert Base64, GenerateFile einen lokalen temporären Dateipfad. Es wird einfacher Text unterstützt. Im Einzelserver-Modus können zusätzliche Server-URLs wie bisher eingetragen werden.
 
 ## Entwicklung
 
-Der Entwicklungszweig ist `develop`. Die Tests unter `tests/` benötigen PHP CLI. Ein Live-Test mit der eigenen Symcon- und Piper-Installation ist zusätzlich erforderlich.
-
-## Stimmen auswählen
-
-Der verwendete Piper-HTTP-Server lädt ein Modell beim Start. Für jede weitere Stimme einen separaten Piper-Container mit eigenem Modell und eigenem Volume starten. Im Modul unter „Weitere Stimmen und ihre Piper-Server“ einen eindeutigen Namen und die URL eintragen, beispielsweise `Thorsten` und `http://192.168.21.35:5000`. Speichern und die Konfiguration erneut öffnen. Danach kann die Stimme im Auswahlfeld gewählt werden. „Standardserver“ verwendet die bisherige Server-URL. Die Auswahl gilt für beide Generate-Funktionen und den Verbindungstest.
+`develop` enthält den Entwicklungsstand. Die Server-Routentests verwenden eine simulierte Piper-Stimme. Ein Live-Test mit Docker und echten Modellen ist zusätzlich erforderlich.
