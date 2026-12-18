@@ -8,7 +8,7 @@ class PiperTTS extends IPSModule
     public function Create()
     {
         parent::Create();
-        $this->RegisterPropertyString('ServerURL', 'http://piper-nas:5001');
+        $this->RegisterPropertyString('ServerURL', 'http://192.168.21.35:5000');
         $this->RegisterPropertyInteger('Timeout', 30);
     }
 
