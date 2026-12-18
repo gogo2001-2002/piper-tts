@@ -3,8 +3,10 @@
   "author": "Piper TTS Community",
   "name": "Piper TTS",
   "url": "https://github.com/gogo2001-2002/piper-tts",
-  "compatibility": {"version": "7.0"},
+  "compatibility": {
+    "version": "7.0"
+  },
   "version": "0.1",
-  "build": 1,
+  "build": 2,
   "date": 1797552000
 }
